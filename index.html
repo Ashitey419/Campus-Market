@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CampusMarket</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-logo">🏪 CampusMarket</div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tabBrowseBtn" onclick="switchTab('browse')">Browse</button>
+    <button class="tab-btn" id="tabSellBtn" onclick="switchTab('sell')">Sell</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <div id="browseTab">
+    <div class="search-bar">
+      <span class="search-icon">🔎</span>
+      <input id="searchInput" placeholder="Search products..." oninput="renderListings()" />
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="listingsGrid" class="grid"></div>
+  </div>
+
+  <div id="sellTab" class="hidden">
+    <p class="section-title">List a new item</p>
+    <div class="upload-card">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+        <div id="uploadZoneText">📷 Tap to upload a photo</div>
+        <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoSelect(event)" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Product name</label>
+        <input class="form-input" id="formName" placeholder="e.g. Handmade bead bracelet" />
+      </div>
+      <div class="form-row2">
+        <div>
+          <label class="form-label">Price (GHS)</label>
+          <input class="form-input" id="formPrice" type="number" placeholder="0.00" />
+        </div>
+        <div>
+          <label class="form-label">Category</label>
+          <select class="form-input" id="formCategory">
+            <option value="food">Food</option>
+            <option value="fashion">Fashion</option>
+            <option value="tech">Tech</option>
+            <option value="art">Art</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Your name</label>
+        <input class="form-input" id="formSeller" placeholder="e.g. Ama Serwaa" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Phone number</label>
+        <input class="form-input" id="formPhone" placeholder="e.g. 0541234567" />
+      </div>
+      <div class="form-row">
+        <label class="form-label">Description</label>
+        <input class="form-input" id="formDesc" placeholder="Tell buyers about your product..." />
+      </div>
+      <button class="btn-primary" onclick="addListing()">List item</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="modalOverlay" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <div class="modal-seller" id="modalSeller"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <a class="btn-call" id="modalCallBtn" href="#">📞 Call seller</a>
+    <button id="modalReportBtn" class="btn-call hidden" style="margin-top:8px;background:#FBEAEA;color:#7A2424;border-color:#E5A8A8;">🚩 Report listing</button>
+    <button id="modalDeleteBtn" class="btn-call hidden" style="margin-top:8px;background:#FBEAEA;color:#7A2424;border-color:#E5A8A8;">🗑️ Delete my listing</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<div class="footer">CampusMarket — student-built marketplace</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
